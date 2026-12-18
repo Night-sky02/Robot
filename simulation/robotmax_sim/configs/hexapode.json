@@ -1,0 +1,11 @@
+{
+  "name": "hexapode",
+  "ports": {
+    "2": {"type": "hex_leg"},
+    "3": {"type": "hex_leg"},
+    "4": {"type": "hex_leg"},
+    "7": {"type": "hex_leg"},
+    "8": {"type": "hex_leg"},
+    "9": {"type": "hex_leg"}
+  }
+}

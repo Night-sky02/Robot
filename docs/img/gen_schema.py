@@ -45,10 +45,9 @@ frame(20, 135, 1290, 1000, "CARTE CENTRALE  (4 couches)")
 frame(1390, 600, 290, 390, "CARTE DE PORT  × 10")
 
 box(430, 180, 250, 75, "Connecteur cerveau", ["Micro-Fit 2×3 : 5 V · VSEL · GND", "TX · RX · /RESET"], "ext", True)
-box(710, 180, 180, 75, "USB-C DONNÉES", ["cerveau = hôte USB"], "ext", True)
-box(910, 180, 180, 75, "USB-C ALIM 5 V", ["classique, type Pi"], "ext", True)
+box(730, 180, 330, 75, "USB-C cerveau", ["données USB + 5 V (3 A) type Pi", "TUSB320 : rôle hôte / périphérique auto"], "ext", True)
 box(1110, 180, 180, 75, "XT30 réglable", ["+ cavalier de tension"], "ext", True)
-for cx in (555, 800, 1000, 1200):
+for cx in (555, 895, 1200):
     line([(cx, 180), (cx, 110)], "#000", arrow=False, width=3)
 
 # ------------------------------------------------------------------ chaîne batterie
@@ -70,9 +69,9 @@ box(320, 290, 180, 60, "eFuse cerveau 5 V", ["TPS25947 · 5 A"], "pwr")
 line([(410, 570), (410, 530)], PWR)
 line([(410, 470), (410, 350)], PWR)
 line([(460, 270), (460, 255)], PWR)
-line([(410, 290), (410, 270), (1000, 270), (1000, 255)], PWR)
+line([(410, 290), (410, 270), (790, 270), (790, 255)], PWR)
 dot(460, 270, PWR)
-out.append('<text x="940" y="265" class="l" fill="#c62828">5 V</text>')
+out.append('<text x="700" y="286" class="l" fill="#c62828">5 V (eFuse VBUS)</text>')
 
 box(640, 400, 170, 60, "Buck 3,3 V · 2 A", ["RP2350, capteurs, RS-485"], "pwr")
 line([(500, 500), (560, 500), (560, 430), (640, 430)], PWR)
@@ -84,13 +83,13 @@ box(1090, 300, 200, 60, "eFuse sortie réglable", ["TPS25947 · 3 A"], "pwr")
 line([(1190, 570), (1190, 540)], PWR)
 line([(1190, 460), (1190, 360)], PWR)
 line([(1200, 300), (1200, 255)], PWR)
-line([(1090, 330), (650, 330), (650, 255)], PWR, label="VSEL", lpos=(950, 322))
+line([(1090, 330), (650, 330), (650, 255)], PWR, label="VSEL", lpos=(1035, 322))
 
 # ------------------------------------------------------------------ RP2350B
 box(470, 620, 330, 150, "RP2350B", ["48 GPIO · 3 blocs PIO (12 machines)", "flash 16 Mo · quartz 12 MHz",
                                       "watchdog matériel", "boutons RESET + BOOTSEL, SWD"], "mcu", True)
 line([(600, 255), (600, 620)], DATA, label="UART 1 Mbit/s", lpos=(555, 400))
-line([(860, 255), (860, 380), (840, 380), (840, 600), (780, 600), (780, 620)], DATA, label="USB", lpos=(880, 400))
+line([(960, 255), (960, 380), (840, 380), (840, 600), (780, 600), (780, 620)], DATA, label="USB", lpos=(985, 400))
 line([(470, 700), (310, 700), (310, 320), (320, 320)], CTRL, dash=True)
 out.append('<text x="310" y="720" class="l" fill="#6d6d6d">EN sorties cerveau</text>')
 line([(470, 650), (240, 650), (240, 520)], DATA, label="I2C", lpos=(270, 643))

@@ -7,7 +7,7 @@ Ce document décrit les circuits imprimés sur mesure du corps, à fabriquer et 
 ## Ce que SAMM a fixé
 
 - **Trois étages** : un cerveau interchangeable, une carte centrale avec les capteurs, et des cartes de port séparées, reliées par câble pour suivre la forme du châssis.
-- **Cerveau au choix** : Pi, Radxa, Jetson, PC, ou un simple ESP32 qui sert d'interface réseau pour piloter à distance. Deux entrées au même protocole : USB-C, et un connecteur à verrou 6 broches. L'USB est prioritaire.
+- **Cerveau au choix** : Pi, Radxa, Jetson, PC, ou un simple ESP32 qui sert d'interface réseau pour piloter à distance. Deux entrées au même protocole : USB-C (qui alimente aussi le cerveau en 5 V), et un connecteur à verrou 6 broches. L'USB est prioritaire.
 - **Batterie branchée sur la carte centrale**, sans gestion de la charge (une carte de charge viendra quand la batterie sera choisie). La carte reçoit le 12 V, l'adapte et le répartit.
 - **Au moins 10 ports**, RS-485 point à point, connecteur 4 broches (12 V, A, B, GND), une seule orientation.
 - **Chien de garde à 3 niveaux** (validé le 18/12).
@@ -19,8 +19,12 @@ Ce document décrit les circuits imprimés sur mesure du corps, à fabriquer et 
 
 - **C1 — 5 A par port, pas 10 A (retenu le 18/12, SAMM nous a laissé trancher).** Le connecteur GX12 est donné pour 5 A ([Olimex](https://www.olimex.com/Products/Components/Connectors/CONNECTOR-GX12-4/)), et un fusible électronique de 10 A ou plus coûte environ 4 $ pièce ([TPS25982 chez LCSC](https://www.lcsc.com/product-detail/C2155772.html)), soit 40 $ pour 10 ports. Le [TPS25947](https://www.ti.com/product/TPS25947) (jusqu'à 6 A, environ 1,4 $) suffit pour 4 MG90S (1,9 A en pic) et pour un module à 4 MG996R en marche (2,2 A). Un hub qui porte plusieurs pattes en aval sera limité à 5 A en marche. Pour passer à 10 A plus tard : GX16 et TPS25982, même brochage logique.
 - **C2 — Les 10 ports sont réversibles (choix de SAMM, 18/12).** Le TPS25947 bloque le courant de retour : chaque port reçoit donc en plus une diode idéale (LM74700 + MOSFET N) qui laisse entrer le courant d'un module batterie d'appoint vers le rail. Une batterie d'appoint marche ainsi sur n'importe quel port, comme dans l'architecture. Elle alimente le rail même si le port est coupé côté sortie.
-- **C3 — Deux sorties d'alimentation pour le cerveau (demande de SAMM, 18/12).** Une sortie classique 5 V « type Pi » sur une prise USB-C dédiée, qui alimente un Pi avec un câble standard. Et une sortie réglable, dont on choisit la tension physiquement avec un cavalier : 5, 9, 12 ou 19 V, régulés par un convertisseur buck-boost, donc stables quelle que soit la charge de la batterie. Sans cavalier, elle sort 5 V, la tension la plus sûre.
-- **C4 — Deux prises USB-C bien distinctes.** « DONNÉES » : le cerveau est l'hôte et fournit lui-même le 5 V de la prise, la carte centrale ne fait que le détecter. « ALIM 5 V » : la carte fournit le 5 V, sans données. Les deux sont marquées en sérigraphie.
+- **C3 — Deux sorties d'alimentation pour le cerveau (demande de SAMM, 18/12).** Une sortie classique 5 V « type Pi » sur la prise USB-C du cerveau, qui alimente un Pi avec un câble standard. Et une sortie réglable, dont on choisit la tension physiquement avec un cavalier : 5, 9, 12 ou 19 V, régulés par un convertisseur buck-boost, donc stables quelle que soit la charge de la batterie. Sans cavalier, elle sort 5 V, la tension la plus sûre.
+- **C4 — Une seule prise USB-C pour le cerveau, données et 5 V (demande de SAMM, 18/12).** Un câble USB-C suffit pour alimenter un Pi et parler avec lui. Pour ça, la prise change de rôle toute seule grâce à une petite puce [TUSB320](https://jlcpcb.com/partdetail/TexasInstruments-TUSB320IRWBR/C80170) qui lit les broches CC du câble :
+  - **Cerveau qui se laisse alimenter** (Pi Zero 2 W sur sa prise « USB », Pi 4 et Pi 5 sur leur USB-C, Radxa Zero 3W, ESP32-S3) : la carte fournit le 5 V (3 A annoncés) et le RP2350 est l'hôte USB. Le cerveau se présente comme un port série USB (mode « gadget » sous Linux, une ligne dans `config.txt`).
+  - **Cerveau qui fournit lui-même le 5 V** (PC, Jetson) : la carte ne met pas de tension sur la prise, et le RP2350 redevient un périphérique USB, comme avant.
+  - Le 5 V de la prise passe par son propre fusible électronique, qui bloque aussi le courant de retour : un PC branché ne peut pas alimenter la carte par erreur.
+  - Limite : un Pi 5 demande 5 A en USB Power Delivery. Sur 3 A, il démarre mais limite ses ports USB ; pour plus, l'alimenter par la broche 5 V du connecteur cerveau.
 - **C5 — Le cerveau ne peut plus redémarrer le RP2350 par une broche RUN** (niveau 2 du chien de garde), puisqu'il n'est plus forcément un Pi. Le watchdog matériel du RP2350 le remplace, et le cerveau peut demander un redémarrage par commande.
 - **C6 — Le capteur de distance n'est pas soudé sur la carte centrale** : il doit voir dehors alors que la carte est au fond du châssis. Il se branche sur le connecteur Qwiic par un petit câble, et se visse en façade.
 
@@ -45,13 +49,14 @@ flowchart LR
     VBAT --> BB["Buck-boost TPS552882<br/>5 / 9 / 12 / 19 V par cavalier"]
     BB --> EFB12["TPS25947 sortie réglable"]
     EFB5 --> BRC["Connecteur cerveau<br/>Micro-Fit 2×3"]
-    EFB5 --> USBP["USB-C ALIM 5 V<br/>(classique, type Pi)"]
+    EFB5 --> EFV["eFuse VBUS 3 A<br/>si le cerveau est récepteur"]
+    EFV --> USB
     EFB12 --> BRC
     EFB12 --> XT30["XT30<br/>sortie réglable"]
     BUCK5 --> BUCK3["Buck 3,3 V 2 A"]
     BUCK3 --> MCU["RP2350B<br/>+ flash 16 Mo"]
     MCU -- "UART 1 Mbit/s" --- BRC
-    USB["USB-C<br/>(données)"] --- MCU
+    USB["USB-C cerveau<br/>données + 5 V<br/>TUSB320 : rôle auto"] --- MCU
     MCU -- "10 × data + DE" --> XCVR["10 × SP3485"]
     XCVR --> VH
     MCU -- "I2C" --> IMU["LSM6DS3TR-C"]
@@ -139,7 +144,7 @@ Le RP2350 a 3 blocs PIO de 4 machines. PIO0 voit GP0 à GP31 ; PIO1 et PIO2 sont
 | GP33 | /RESET du cerveau (2N7002, drain ouvert), pour un ESP32 par exemple |
 | GP34 | Interruption du gyroscope |
 | GP35 | Alerte de l'INA226 (seuil de tension matériel) |
-| GP36 | Détection USB : 5 V de la prise USB-C par pont diviseur |
+| GP36 | Détection USB : présence d'un 5 V venu du cerveau (PC) sur la prise USB-C, par pont diviseur |
 | GP37 à GP39 | Sélection des deux CD4051 |
 | GP40 (ADC0) | IMON des ports 1 à 8 (CD4051 n°1) |
 | GP41 (ADC1) | IMON des ports 9 et 10 (CD4051 n°2, 6 entrées libres) |
@@ -147,7 +152,10 @@ Le RP2350 a 3 blocs PIO de 4 machines. PIO0 voit GP0 à GP31 ; PIO1 et PIO2 sont
 | GP43 (ADC3) | IMON de la sortie réglable du cerveau |
 | GP44 (ADC4) | Tension du 5 V |
 | GP45 (ADC5) | Thermistance près des eFuse et du buck |
-| GP46, GP47 | Libres (buzzer, 2 ports de plus) |
+| GP46 | EN du TPS25947 VBUS de la prise USB-C |
+| GP47 | Interruption du TUSB320 (branchement, rôle du cerveau) |
+
+Plus aucune GPIO libre : un buzzer ou des ports en plus passeront par un extenseur I2C sur le Qwiic.
 
 Autour du RP2350B : flash QSPI 16 Mo (W25Q128), quartz 12 MHz, boutons RESET (RUN) et BOOTSEL, régulateur interne 1,1 V selon le schéma de référence de Raspberry Pi ([guide de conception RP2350](https://datasheets.raspberrypi.com/rp2350/hardware-design-with-rp2350.pdf)), points de test SWD.
 
@@ -164,9 +172,9 @@ Autour du RP2350B : flash QSPI 16 Mo (W25Q128), quartz 12 MHz, boutons RESET (RU
 | 5 | RX | Du cerveau vers le RP2350, 3,3 V (série 1 kΩ, tolère un cerveau éteint) |
 | 6 | /RESET | Drain ouvert vers le cerveau, actif à 0 |
 
-**Sorties d'alimentation du cerveau** : prise USB-C « ALIM 5 V » (résistances Rp sur CC pour annoncer 3 A, pas de données), et XT30 « sortie réglable ». Le 5 V et la sortie réglable sont aussi sur le connecteur cerveau, pour un petit cerveau comme un ESP32 qui n'a besoin que d'un câble. Le cavalier de tension est à côté du XT30, avec les tensions sérigraphiées.
+**Sortie réglable** : XT30, avec le cavalier de tension juste à côté et les tensions sérigraphiées. Le 5 V et la sortie réglable sont aussi sur le connecteur cerveau, pour un petit cerveau comme un ESP32 qui n'a besoin que d'un câble.
 
-**USB-C « DONNÉES »** : prise 16 broches, résistances de 5,1 kΩ sur CC (la carte est un périphérique), diode ESD sur D+/D-. Le 5 V de la prise sert seulement à détecter un cerveau USB. Si le cerveau parle sur l'USB, le RP2350 ignore les commandes de l'UART, mais continue d'y répondre « occupé ».
+**USB-C cerveau** : prise 16 broches, données USB 2.0 et 5 V. Le TUSB320 (I2C 0x47, interruption sur GP47) détecte le rôle du cerveau. Si le cerveau se laisse alimenter, le RP2350 allume le fusible électronique VBUS (3 A annoncés par les résistances Rp) et démarre en hôte USB. Sinon il reste périphérique et ne met aucune tension sur la prise. Diode ESD sur D+/D-. Si le cerveau parle sur l'USB, le RP2350 ignore les commandes de l'UART, mais continue d'y répondre « occupé ».
 
 **Câble vers une carte de port** : JST VH 4 broches au pas de 3,96 mm (détrompé, 7 à 10 A par broche selon le fil), câble 2 × 0,75 mm² pour l'alimentation et 2 × 0,25 mm² torsadés pour A et B, 50 cm au plus. Même brochage que le connecteur standard : 1 = +12 V, 2 = A, 3 = B, 4 = GND.
 
@@ -194,7 +202,8 @@ Ce fichier ne concerne **que les ports du corps**. Les ports d'un module d'exten
 
 ## Mise à jour du firmware (amélioration 3)
 
-- **RP2350 par USB** : le cerveau envoie une commande qui fait redémarrer le RP2350 en mode BOOTSEL, puis le programme avec `picotool`. Rien à démonter.
+- **RP2350 depuis un PC en USB** : le PC envoie une commande qui fait redémarrer le RP2350 en mode BOOTSEL, puis le programme avec `picotool`. Rien à démonter.
+- **RP2350 depuis un Pi en USB** : le RP2350 est alors l'hôte, BOOTSEL ne marche pas dans ce sens. La mise à jour passe par les trames, comme pour l'UART ci-dessous.
 - **RP2350 par l'UART** (cerveau sans USB, comme un ESP32) : la flash est découpée en deux emplacements A et B grâce aux tables de partition du RP2350. Le nouveau firmware arrive dans l'emplacement libre par trames, est vérifié (CRC), puis le RP2350 redémarre dessus. S'il ne démarre pas correctement, le bootloader revient à l'ancien (fonction « try before you buy » du RP2350).
 - **Passerelles des modules, à terme** : mêmes trames, relayées par le RS-485 jusqu'au module visé. Trois commandes à réserver dans le protocole : FW_BEGIN, FW_DATA, FW_END. Chaque passerelle devra avoir un petit bootloader.
 
@@ -231,23 +240,24 @@ Prix relevés le 18 décembre 2026 sur LCSC (fournisseur de JLCPCB) quand la pag
 | 1 | [LSM6DS3TR-C](https://www.lcsc.com/product-image/C967633.html) | 1,33 $ | 1,33 $ |
 | 2 + 2 | CD4051, 74HC595 | estimé | 0,60 $ |
 | 11 | LED SK6812-mini | estimé | 0,90 $ |
-| 2 | USB-C 16 broches (données + alim 5 V), ESD, TVS d'entrée | estimé | 0,70 $ |
+| 1 | USB-C 16 broches, ESD, TVS d'entrée | estimé | 0,55 $ |
+| 1 | TUSB320 + TPS25947 pour le 5 V de la prise | 0,50 $ (estimé) + 1,42 $ | 1,92 $ |
 | 1 | [TPS552882](https://lcsc.com/product-detail/DC-DC-Converters_Texas-Instruments-TPS552882RPMR_C3188898.html) + inductance + résistances de réglage | 4,93 $ + 0,80 $ | 5,73 $ |
 | | Résistances, condensateurs, 2N7002 | estimé | 3,00 $ |
-| | **Par carte** | | **≈ 53,3 $** |
+| | **Par carte** | | **≈ 55,1 $** |
 
 **Coût de la première commande**
 
 | Poste | Estimation |
 | --- | --- |
 | Carte centrale : PCB 4 couches (5 ex.) | ≈ 10 $ |
-| Carte centrale : assemblage (mise en route 8,18 $, pochoir 1,53 $, ~10 pièces étendues × 3 $, soudures) | ≈ 42 $ |
-| Carte centrale : composants CMS pour 2 cartes (une de rechange, minimum JLCPCB) | ≈ 107 $ |
+| Carte centrale : assemblage (mise en route 8,18 $, pochoir 1,53 $, ~11 pièces étendues × 3 $, soudures) | ≈ 45 $ |
+| Carte centrale : composants CMS pour 2 cartes (une de rechange, minimum JLCPCB) | ≈ 110 $ |
 | Connecteurs traversants (XT60, XT30, 10 VH, Micro-Fit, porte-fusible, 2 Qwiic, barrette du cavalier) + arrêt d'urgence simple + interrupteur | ≈ 11 € |
 | Cartes de port : PCB, 10 SM712 + 10 SMBJ15A, 10 paires GX12, 10 câbles VH | ≈ 21 € |
 | Capteur de distance VL53L1X sur petite carte | ≈ 5,50 € |
 | Port JLCPCB et TVA 20 % | ≈ 25 € |
-| **Total du corps, hors cerveau et caméra** | **≈ 205 €** |
+| **Total du corps, hors cerveau et caméra** | **≈ 210 €** |
 
 Le corps ne tient donc pas dans 100 € pour la première commande. Ce qui coûte : les frais d'assemblage fixes (environ 35 €, payés une seule fois quel que soit le nombre de cartes), la deuxième carte imposée, les 12 eFuse, les 11 diodes idéales (les ports réversibles ajoutent environ 24 € sur les 2 cartes), la sortie réglable du cerveau (environ 14 €) et la TVA. Pistes pour se rapprocher de 100 € :
 

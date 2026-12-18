@@ -31,8 +31,13 @@ if __name__ == "__main__":  # nécessaire sous Windows pour les sous-processus
     kwargs = dict(topology=args.config, randomize=args.aleatoire, episode_s=10.0)
     venv = make_vec_env(RobotMaxEnv, n_envs=args.envs, env_kwargs=kwargs,
                         vec_env_cls=SubprocVecEnv if args.envs > 1 else None)
+    try:
+        import tensorboard  # noqa: F401
+        tb = "runs"
+    except ImportError:
+        tb = None
     model = PPO("MlpPolicy", venv, n_steps=1024, batch_size=2048, learning_rate=3e-4, gamma=0.99,
-                policy_kwargs=dict(net_arch=[256, 256]), verbose=1, tensorboard_log="runs")
+                policy_kwargs=dict(net_arch=[256, 256]), verbose=1, tensorboard_log=tb)
     model.learn(total_timesteps=args.pas)
     out = args.sortie or f"ppo_{args.config}"
     model.save(out)

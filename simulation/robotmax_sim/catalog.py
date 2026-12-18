@@ -10,8 +10,10 @@ z vers le haut. Repère du corps : x vers l'avant, z vers le haut.
 """
 from __future__ import annotations
 
+import json
 import math
 from dataclasses import dataclass, field
+from pathlib import Path
 
 
 @dataclass(frozen=True)
@@ -58,25 +60,27 @@ LAB_SUPPLY_A = 5.0               # alim de labo supposée 30 V / 5 A réglée à
 BODY_DRAW_A = 0.5               # Pi + caméra + hub, en marche (doc v0.3)
 
 
-def _body_ports() -> tuple[PortPose, ...]:
-    hx, hy, _ = BODY_HALF
-    d = math.pi / 2
-    # 10 ports, numérotés dans le sens trigonométrique vu de dessus, en partant de l'avant gauche.
-    return (
-        PortPose((hx, 0.035, 0.0), 0.0),          # 1 avant gauche
-        PortPose((0.06, hy, 0.0), d),             # 2 flanc gauche avant
-        PortPose((0.0, hy, 0.0), d),              # 3 flanc gauche milieu
-        PortPose((-0.06, hy, 0.0), d),            # 4 flanc gauche arrière
-        PortPose((-hx, 0.035, 0.0), math.pi),     # 5 arrière gauche
-        PortPose((-hx, -0.035, 0.0), math.pi),    # 6 arrière droit
-        PortPose((-0.06, -hy, 0.0), -d),          # 7 flanc droit arrière
-        PortPose((0.0, -hy, 0.0), -d),            # 8 flanc droit milieu
-        PortPose((0.06, -hy, 0.0), -d),           # 9 flanc droit avant
-        PortPose((hx, -0.035, 0.0), 0.0),         # 10 avant droit
-    )
+CHASSIS_FILE = Path(__file__).parent / "configs" / "chassis.json"
 
 
-BODY_PORTS = _body_ports()
+def load_body_ports(path: str | Path = CHASSIS_FILE) -> tuple[PortPose, ...]:
+    """Position de chaque port du corps dans le châssis, lue dans un fichier de configuration.
+
+    Sur le vrai robot, les cartes de port sont reliées à la carte centrale par des câbles et
+    vissées où le châssis le permet : le numéro électrique d'un port ne dit donc rien de sa
+    place. Ce fichier fait le lien (voir docs/pcb-corps.md). Seuls les ports du corps en ont
+    besoin : les ports aval d'un module (hub, cascade) sont fixes et viennent du catalogue.
+    """
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    ports = data["ports"]
+    out = []
+    for n in range(1, len(ports) + 1):
+        p = ports[str(n)]
+        out.append(PortPose(tuple(float(v) for v in p["pos_m"]), math.radians(float(p["lacet_deg"]))))
+    return tuple(out)
+
+
+BODY_PORTS = load_body_ports()
 
 # ---------------------------------------------------------------- modules
 # MG90S : ~2,2 kg·cm (0,21 N·m) à 6 V, 0,1 s/60°, 13,4 g. Pas de retour de position.

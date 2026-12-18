@@ -1,0 +1,16 @@
+{
+  "nom": "corps v1 (boîtier 200 x 140 x 50 mm)",
+  "repere": "x vers l'avant, y vers la gauche, z vers le haut ; origine au centre du corps ; lacet = direction de sortie du port",
+  "ports": {
+    "1":  {"position": "avant gauche",          "pos_m": [0.10,  0.035, 0.0], "lacet_deg": 0},
+    "2":  {"position": "flanc gauche avant",    "pos_m": [0.06,  0.07,  0.0], "lacet_deg": 90},
+    "3":  {"position": "flanc gauche milieu",   "pos_m": [0.0,   0.07,  0.0], "lacet_deg": 90},
+    "4":  {"position": "flanc gauche arrière",  "pos_m": [-0.06, 0.07,  0.0], "lacet_deg": 90},
+    "5":  {"position": "arrière gauche",        "pos_m": [-0.10, 0.035, 0.0], "lacet_deg": 180},
+    "6":  {"position": "arrière droit",         "pos_m": [-0.10, -0.035, 0.0], "lacet_deg": 180},
+    "7":  {"position": "flanc droit arrière",   "pos_m": [-0.06, -0.07, 0.0], "lacet_deg": -90},
+    "8":  {"position": "flanc droit milieu",    "pos_m": [0.0,   -0.07, 0.0], "lacet_deg": -90},
+    "9":  {"position": "flanc droit avant",     "pos_m": [0.06,  -0.07, 0.0], "lacet_deg": -90},
+    "10": {"position": "avant droit",           "pos_m": [0.10,  -0.035, 0.0], "lacet_deg": 0}
+  }
+}

@@ -176,7 +176,7 @@ class DigitalTwin:
     def to_dict(self) -> dict:
         return {
             "version": 1,
-            "body": {"ports": len(catalog.BODY_PORTS)},
+            "body": {"ports": len(catalog.BODY_PORTS), "chassis": catalog.CHASSIS_FILE.name},
             "power": {"supply_a": round(self.supply_capacity_a(), 2), "demand_a": round(self.demand_a(), 2)},
             "modules": [m.to_dict() for m in self.modules.values()],
             "tree": self.topology().to_dict(),

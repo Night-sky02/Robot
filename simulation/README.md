@@ -19,7 +19,7 @@ python -m venv .venv
 .venv\Scripts\activate
 pip install -e .[dev]          # simulateur + tests
 pip install -e .[rl]           # + stable-baselines3 / PyTorch pour l'entraînement
-pytest                         # 25 tests, quelques secondes
+pytest                         # 27 tests, quelques secondes
 ```
 
 ## Démarrer
@@ -47,6 +47,7 @@ Observation ◀──────────── gyro + accéléro + distance
 |---|---|
 | `robotmax_sim/protocol.py` | Trame `SYNC A5, LEN, ROUTE, CMD, DATA, CRC-16`, table d'identité 32 octets (CRC-8), commandes HELLO, READ_ID, READ, WRITE, EVENT, POWER (+ STOP). Code pensé pour être porté tel quel sur le RP2350. |
 | `robotmax_sim/catalog.py` | Catalogue central : type, classe de puissance, ports aval, canaux, géométrie. Corps à 10 ports. |
+| `robotmax_sim/configs/chassis.json` | Position de chaque port du corps dans le châssis (les cartes de port sont câblées librement). À modifier si on recâble ; les ports des modules d'extension, eux, viennent du catalogue. |
 | `robotmax_sim/topology.py` | Arbre de modules en JSON (adresse = chemin, ex. `1.1.3`), topologies aléatoires. |
 | `robotmax_sim/hardware.py` | « Monde réel » simulé : passerelles, hub RP2350, liaisons, eFuse 10 A, chien de garde 3 niveaux, détection de branchement (200 ms) et de débranchement (3 silences = 600 ms). |
 | `robotmax_sim/twin.py` | Côté Pi : découverte en largeur, budget de puissance (coupe le dernier module si ça dépasse), mise à jour sur EVENT, export JSON du jumeau. |

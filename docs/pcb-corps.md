@@ -275,6 +275,6 @@ Une 2e commande à l'identique, une fois les frais fixes payés, revient à envi
 - [ ] Le fonctionnement « une broche de données par port » est à vérifier sur le prototype v0 avant de dessiner le schéma.
 - [ ] Prix exacts : à confirmer par un devis JLCPCB une fois les fichiers KiCad prêts.
 
-## Prochaine étape
+## Schémas électriques
 
-Dessiner les schémas dans KiCad (carte centrale, puis carte de port), vérifier les règles électriques, puis faire le routage et demander le devis.
+Les schémas KiCad des deux cartes sont dans [`hardware/`](../hardware/README.md), avec un PDF lisible sans KiCad. Avant le routage, il reste à vérifier trois brochages recopiés des fiches techniques, à dessiner 4 empreintes et à lancer l'ERC (détail dans le README).

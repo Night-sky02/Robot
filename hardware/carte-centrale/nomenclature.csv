@@ -1,0 +1,324 @@
+Référence;Valeur;Empreinte;LCSC;Feuille
+J1;XT60 batterie;Connector_AMASS:AMASS_XT60-M_1x02_P7.20mm_Vertical;;Alimentation
+F1;15A ATO;Fuse:Fuseholder_Blade_ATO_Littelfuse_Pudenz_2_Pin;;Alimentation
+U1;LM74700QDBVRQ1;Package_TO_SOT_SMD:SOT-23-6;C2941042;Alimentation
+C1;100nF;Capacitor_SMD:C_0402_1005Metric;;Alimentation
+Q1;BSC026N04LS (40 V, 2,6 mΩ);Package_TO_SOT_SMD:TDSON-8-1;;Alimentation
+J2;Interrupteur général (XH);Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical;;Alimentation
+R1;10k;Resistor_SMD:R_0402_1005Metric;;Alimentation
+R2;100k;Resistor_SMD:R_0402_1005Metric;;Alimentation
+R3;2mΩ 3W;Resistor_SMD:R_2512_6332Metric;;Alimentation
+U2;INA226AIDGSR;Package_SO:VSSOP-10_3x3mm_P0.5mm;C49851;Alimentation
+C2;100nF;Capacitor_SMD:C_0402_1005Metric;;Alimentation
+D1;SMBJ18A;Diode_SMD:D_SMB;;Alimentation
+C3;470µF 25V;Capacitor_SMD:CP_Elec_8x10;;Alimentation
+C4;10µF 25V;Capacitor_SMD:C_1206_3216Metric;;Alimentation
+U3;TPS56637RPAR;robotmax:TI_RPA0010A_VQFN-HR-10_3x3mm (à dessiner);C841386;Alimentation
+R4;100k;Resistor_SMD:R_0402_1005Metric;;Alimentation
+R5;22k;Resistor_SMD:R_0402_1005Metric;;Alimentation
+C5;100nF;Capacitor_SMD:C_0402_1005Metric;;Alimentation
+L1;3.3µH 8A;Inductor_SMD:L_Bourns_SRP7028A_7.3x6.6mm;;Alimentation
+R6;75k;Resistor_SMD:R_0402_1005Metric;;Alimentation
+R7;10k;Resistor_SMD:R_0402_1005Metric;;Alimentation
+C6;150pF;Capacitor_SMD:C_0402_1005Metric;;Alimentation
+C7;10µF 25V;Capacitor_SMD:C_1206_3216Metric;;Alimentation
+C8;10µF 25V;Capacitor_SMD:C_1206_3216Metric;;Alimentation
+C9;100nF;Capacitor_SMD:C_0402_1005Metric;;Alimentation
+C10;22µF 10V;Capacitor_SMD:C_1206_3216Metric;;Alimentation
+C11;22µF 10V;Capacitor_SMD:C_1206_3216Metric;;Alimentation
+C12;22µF 10V;Capacitor_SMD:C_1206_3216Metric;;Alimentation
+U4;TLV62569DBVR;Package_TO_SOT_SMD:SOT-23-5;;Alimentation
+L2;2.2µH 3A;Inductor_SMD:L_0805_2012Metric;;Alimentation
+R8;453k;Resistor_SMD:R_0402_1005Metric;;Alimentation
+R9;100k;Resistor_SMD:R_0402_1005Metric;;Alimentation
+C13;10µF;Capacitor_SMD:C_0805_2012Metric;;Alimentation
+C14;22µF;Capacitor_SMD:C_0805_2012Metric;;Alimentation
+U5;TPS552882RPMR;robotmax:TI_RPM0026A_VQFN-HR-26_4x4mm (à dessiner);C3188898;Alimentation
+R10;100k;Resistor_SMD:R_0402_1005Metric;;Alimentation
+R11;18k;Resistor_SMD:R_0402_1005Metric;;Alimentation
+R12;24.9k;Resistor_SMD:R_0402_1005Metric;;Alimentation
+R13;100k (fréq. à vérifier);Resistor_SMD:R_0402_1005Metric;;Alimentation
+R14;20k (à vérifier);Resistor_SMD:R_0402_1005Metric;;Alimentation
+R15;10k;Resistor_SMD:R_0402_1005Metric;;Alimentation
+C15;4.7nF;Capacitor_SMD:C_0402_1005Metric;;Alimentation
+C16;4.7µF;Capacitor_SMD:C_0805_2012Metric;;Alimentation
+C17;100nF;Capacitor_SMD:C_0402_1005Metric;;Alimentation
+C18;100nF;Capacitor_SMD:C_0402_1005Metric;;Alimentation
+L3;4.7µH 10A;Inductor_SMD:L_Bourns_SRP1038C_10.0x10.0mm;;Alimentation
+R16;10mΩ (limite 5 A);Resistor_SMD:R_2512_6332Metric;;Alimentation
+R17;100k;Resistor_SMD:R_0402_1005Metric;;Alimentation
+R18;31.6k (5 V);Resistor_SMD:R_0402_1005Metric;;Alimentation
+J3;Cavalier 9/12/19 V;Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical;;Alimentation
+R19;30.1k (9 V);Resistor_SMD:R_0402_1005Metric;;Alimentation
+R20;17.4k (12 V);Resistor_SMD:R_0402_1005Metric;;Alimentation
+R21;8.66k (19 V);Resistor_SMD:R_0402_1005Metric;;Alimentation
+C19;10µF 25V;Capacitor_SMD:C_1206_3216Metric;;Alimentation
+C20;10µF 25V;Capacitor_SMD:C_1206_3216Metric;;Alimentation
+C21;22µF 25V;Capacitor_SMD:C_1206_3216Metric;;Alimentation
+C22;22µF 25V;Capacitor_SMD:C_1206_3216Metric;;Alimentation
+C23;22µF 25V;Capacitor_SMD:C_1206_3216Metric;;Alimentation
+C24;22µF 25V;Capacitor_SMD:C_1206_3216Metric;;Alimentation
+U6;TPS259470ARPWR;robotmax:TI_RPW0010A_VQFN-10_2x2mm (à dessiner);;Cerveau et USB-C
+C25;22nF;Capacitor_SMD:C_0402_1005Metric;;Cerveau et USB-C
+R22;665;Resistor_SMD:R_0402_1005Metric;;Cerveau et USB-C
+U7;TPS259470ARPWR;robotmax:TI_RPW0010A_VQFN-10_2x2mm (à dessiner);;Cerveau et USB-C
+C26;22nF;Capacitor_SMD:C_0402_1005Metric;;Cerveau et USB-C
+R23;1.1k;Resistor_SMD:R_0402_1005Metric;;Cerveau et USB-C
+U8;TPS259470ARPWR;robotmax:TI_RPW0010A_VQFN-10_2x2mm (à dessiner);;Cerveau et USB-C
+C27;22nF;Capacitor_SMD:C_0402_1005Metric;;Cerveau et USB-C
+R24;1.1k;Resistor_SMD:R_0402_1005Metric;;Cerveau et USB-C
+R25;40.2k;Resistor_SMD:R_0402_1005Metric;;Cerveau et USB-C
+R26;10k;Resistor_SMD:R_0402_1005Metric;;Cerveau et USB-C
+R27;165k;Resistor_SMD:R_0402_1005Metric;;Cerveau et USB-C
+R28;10k;Resistor_SMD:R_0402_1005Metric;;Cerveau et USB-C
+R29;100k;Resistor_SMD:R_0402_1005Metric;;Cerveau et USB-C
+R30;100k;Resistor_SMD:R_0402_1005Metric;;Cerveau et USB-C
+R31;100k;Resistor_SMD:R_0402_1005Metric;;Cerveau et USB-C
+C28;22µF 10V;Capacitor_SMD:C_1206_3216Metric;;Cerveau et USB-C
+C29;10µF 25V;Capacitor_SMD:C_1206_3216Metric;;Cerveau et USB-C
+J4;Micro-Fit 2x3 cerveau;Connector_Molex:Molex_Micro-Fit_3.0_43045-0600_2x03_P3.00mm_Horizontal;;Cerveau et USB-C
+R32;1k;Resistor_SMD:R_0402_1005Metric;;Cerveau et USB-C
+U9;2N7002;Package_TO_SOT_SMD:SOT-23;;Cerveau et USB-C
+R33;100k;Resistor_SMD:R_0402_1005Metric;;Cerveau et USB-C
+J5;XT30 sortie réglable;Connector_AMASS:AMASS_XT30PW-F_1x02_P2.50mm_Horizontal;;Cerveau et USB-C
+U10;USB-C 16P;Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal;;Cerveau et USB-C
+U11;USBLC6-2SC6;Package_TO_SOT_SMD:SOT-23-6;;Cerveau et USB-C
+R34;27;Resistor_SMD:R_0402_1005Metric;;Cerveau et USB-C
+R35;27;Resistor_SMD:R_0402_1005Metric;;Cerveau et USB-C
+U12;TUSB320IRWBR;Package_DFN_QFN:Texas_X2QFN-12_1.6x1.6mm_P0.4mm;C80170;Cerveau et USB-C
+R36;900k;Resistor_SMD:R_0402_1005Metric;;Cerveau et USB-C
+R37;10k;Resistor_SMD:R_0402_1005Metric;;Cerveau et USB-C
+C30;100nF;Capacitor_SMD:C_0402_1005Metric;;Cerveau et USB-C
+R38;100k;Resistor_SMD:R_0402_1005Metric;;Cerveau et USB-C
+R39;68k;Resistor_SMD:R_0402_1005Metric;;Cerveau et USB-C
+C31;10µF;Capacitor_SMD:C_0805_2012Metric;;Cerveau et USB-C
+U13;RP2350B;robotmax:QFN-80-1EP_10x10mm_P0.4mm (à importer de KiCad 9);C42415655;RP2350B
+L4;3.3µH (régulateur interne);Inductor_SMD:L_0805_2012Metric;;RP2350B
+R40;33;Resistor_SMD:R_0402_1005Metric;;RP2350B
+C32;4.7µF;Capacitor_SMD:C_0805_2012Metric;;RP2350B
+C33;4.7µF;Capacitor_SMD:C_0805_2012Metric;;RP2350B
+C34;4.7µF;Capacitor_SMD:C_0805_2012Metric;;RP2350B
+C35;100nF;Capacitor_SMD:C_0402_1005Metric;;RP2350B
+C36;100nF;Capacitor_SMD:C_0402_1005Metric;;RP2350B
+C37;100nF;Capacitor_SMD:C_0402_1005Metric;;RP2350B
+C38;100nF;Capacitor_SMD:C_0402_1005Metric;;RP2350B
+C39;100nF;Capacitor_SMD:C_0402_1005Metric;;RP2350B
+C40;100nF;Capacitor_SMD:C_0402_1005Metric;;RP2350B
+C41;100nF;Capacitor_SMD:C_0402_1005Metric;;RP2350B
+C42;100nF;Capacitor_SMD:C_0402_1005Metric;;RP2350B
+C43;10µF;Capacitor_SMD:C_0805_2012Metric;;RP2350B
+Y1;12MHz ABM8-272-T3;Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm;;RP2350B
+R41;1k;Resistor_SMD:R_0402_1005Metric;;RP2350B
+C44;15pF;Capacitor_SMD:C_0402_1005Metric;;RP2350B
+C45;15pF;Capacitor_SMD:C_0402_1005Metric;;RP2350B
+U14;W25Q128JVSIQ;Package_SO:SOIC-8_5.23x5.23mm_P1.27mm;;RP2350B
+C46;100nF;Capacitor_SMD:C_0402_1005Metric;;RP2350B
+R42;10k;Resistor_SMD:R_0402_1005Metric;;RP2350B
+SW1;BOOTSEL;Button_Switch_SMD:SW_SPST_TL3342;;RP2350B
+R43;1k;Resistor_SMD:R_0402_1005Metric;;RP2350B
+SW2;RESET;Button_Switch_SMD:SW_SPST_TL3342;;RP2350B
+R44;10k;Resistor_SMD:R_0402_1005Metric;;RP2350B
+C47;100nF;Capacitor_SMD:C_0402_1005Metric;;RP2350B
+J6;SWD;Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical;;RP2350B
+U15;74HC595 (ports 1-8);Package_SO:TSSOP-16_4.4x5mm_P0.65mm;;Commandes, mesures, capteurs
+U16;74HC595 (ports 9-10);Package_SO:TSSOP-16_4.4x5mm_P0.65mm;;Commandes, mesures, capteurs
+C48;100nF;Capacitor_SMD:C_0402_1005Metric;;Commandes, mesures, capteurs
+C49;100nF;Capacitor_SMD:C_0402_1005Metric;;Commandes, mesures, capteurs
+R45;10k;Resistor_SMD:R_0402_1005Metric;;Commandes, mesures, capteurs
+U17;2N7002;Package_TO_SOT_SMD:SOT-23;;Commandes, mesures, capteurs
+R46;100k;Resistor_SMD:R_0402_1005Metric;;Commandes, mesures, capteurs
+J7;Arrêt d'urgence NF (XH);Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical;;Commandes, mesures, capteurs
+R47;100k;Resistor_SMD:R_0402_1005Metric;;Commandes, mesures, capteurs
+R48;100k;Resistor_SMD:R_0402_1005Metric;;Commandes, mesures, capteurs
+R49;100k;Resistor_SMD:R_0402_1005Metric;;Commandes, mesures, capteurs
+R50;100k;Resistor_SMD:R_0402_1005Metric;;Commandes, mesures, capteurs
+R51;100k;Resistor_SMD:R_0402_1005Metric;;Commandes, mesures, capteurs
+R52;100k;Resistor_SMD:R_0402_1005Metric;;Commandes, mesures, capteurs
+R53;100k;Resistor_SMD:R_0402_1005Metric;;Commandes, mesures, capteurs
+R54;100k;Resistor_SMD:R_0402_1005Metric;;Commandes, mesures, capteurs
+R55;100k;Resistor_SMD:R_0402_1005Metric;;Commandes, mesures, capteurs
+R56;100k;Resistor_SMD:R_0402_1005Metric;;Commandes, mesures, capteurs
+R57;10k;Resistor_SMD:R_0402_1005Metric;;Commandes, mesures, capteurs
+U18;CD4051B (ports 1-8);Package_SO:TSSOP-16_4.4x5mm_P0.65mm;;Commandes, mesures, capteurs
+U19;CD4051B (ports 9-10);Package_SO:TSSOP-16_4.4x5mm_P0.65mm;;Commandes, mesures, capteurs
+C50;100nF;Capacitor_SMD:C_0402_1005Metric;;Commandes, mesures, capteurs
+C51;100nF;Capacitor_SMD:C_0402_1005Metric;;Commandes, mesures, capteurs
+R58;10k;Resistor_SMD:R_0402_1005Metric;;Commandes, mesures, capteurs
+R59;10k;Resistor_SMD:R_0402_1005Metric;;Commandes, mesures, capteurs
+R60;10k;Resistor_SMD:R_0402_1005Metric;;Commandes, mesures, capteurs
+TH1;NTC 10k B3950;Resistor_SMD:R_0402_1005Metric;;Commandes, mesures, capteurs
+U20;74AHCT1G125;Package_TO_SOT_SMD:SOT-23-5;;Commandes, mesures, capteurs
+R61;33;Resistor_SMD:R_0402_1005Metric;;Commandes, mesures, capteurs
+U21;SK6812MINI-E (port 1);LED_SMD:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm;;Commandes, mesures, capteurs
+U22;SK6812MINI-E (port 2);LED_SMD:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm;;Commandes, mesures, capteurs
+U23;SK6812MINI-E (port 3);LED_SMD:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm;;Commandes, mesures, capteurs
+U24;SK6812MINI-E (port 4);LED_SMD:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm;;Commandes, mesures, capteurs
+U25;SK6812MINI-E (port 5);LED_SMD:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm;;Commandes, mesures, capteurs
+U26;SK6812MINI-E (port 6);LED_SMD:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm;;Commandes, mesures, capteurs
+U27;SK6812MINI-E (port 7);LED_SMD:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm;;Commandes, mesures, capteurs
+U28;SK6812MINI-E (port 8);LED_SMD:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm;;Commandes, mesures, capteurs
+U29;SK6812MINI-E (port 9);LED_SMD:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm;;Commandes, mesures, capteurs
+U30;SK6812MINI-E (port 10);LED_SMD:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm;;Commandes, mesures, capteurs
+U31;SK6812MINI-E (état);LED_SMD:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm;;Commandes, mesures, capteurs
+C52;1µF;Capacitor_SMD:C_0402_1005Metric;;Commandes, mesures, capteurs
+C53;1µF;Capacitor_SMD:C_0402_1005Metric;;Commandes, mesures, capteurs
+C54;1µF;Capacitor_SMD:C_0402_1005Metric;;Commandes, mesures, capteurs
+U32;LSM6DS3TR-C;Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y;C967633;Commandes, mesures, capteurs
+C55;100nF;Capacitor_SMD:C_0402_1005Metric;;Commandes, mesures, capteurs
+R62;4.7k;Resistor_SMD:R_0402_1005Metric;;Commandes, mesures, capteurs
+R63;4.7k;Resistor_SMD:R_0402_1005Metric;;Commandes, mesures, capteurs
+R64;10k;Resistor_SMD:R_0402_1005Metric;;Commandes, mesures, capteurs
+J8;Qwiic (JST SH 4);Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal;;Commandes, mesures, capteurs
+J9;Qwiic (JST SH 4);Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal;;Commandes, mesures, capteurs
+U33;TPS259470ARPWR;robotmax:TI_RPW0010A_VQFN-10_2x2mm (à dessiner);;Ports 1 à 5
+C56;22nF;Capacitor_SMD:C_0402_1005Metric;;Ports 1 à 5
+R65;665;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+U34;LM74700QDBVRQ1;Package_TO_SOT_SMD:SOT-23-6;C2941042;Ports 1 à 5
+C57;100nF;Capacitor_SMD:C_0402_1005Metric;;Ports 1 à 5
+Q2;BSC026N04LS;Package_TO_SOT_SMD:TDSON-8-1;;Ports 1 à 5
+C58;10µF 25V;Capacitor_SMD:C_1206_3216Metric;;Ports 1 à 5
+U35;SP3485EN-L/TR;Package_SO:SOIC-8_3.9x4.9mm_P1.27mm;C8963;Ports 1 à 5
+C59;100nF;Capacitor_SMD:C_0402_1005Metric;;Ports 1 à 5
+R66;10k;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+R67;10k;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+R68;120;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+R69;680;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+R70;680;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+J10;Port 1 (JST VH 4);Connector_JST:JST_VH_B4P-VH-B_1x04_P3.96mm_Vertical;;Ports 1 à 5
+U36;TPS259470ARPWR;robotmax:TI_RPW0010A_VQFN-10_2x2mm (à dessiner);;Ports 1 à 5
+C60;22nF;Capacitor_SMD:C_0402_1005Metric;;Ports 1 à 5
+R71;665;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+U37;LM74700QDBVRQ1;Package_TO_SOT_SMD:SOT-23-6;C2941042;Ports 1 à 5
+C61;100nF;Capacitor_SMD:C_0402_1005Metric;;Ports 1 à 5
+Q3;BSC026N04LS;Package_TO_SOT_SMD:TDSON-8-1;;Ports 1 à 5
+C62;10µF 25V;Capacitor_SMD:C_1206_3216Metric;;Ports 1 à 5
+U38;SP3485EN-L/TR;Package_SO:SOIC-8_3.9x4.9mm_P1.27mm;C8963;Ports 1 à 5
+C63;100nF;Capacitor_SMD:C_0402_1005Metric;;Ports 1 à 5
+R72;10k;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+R73;10k;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+R74;120;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+R75;680;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+R76;680;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+J11;Port 2 (JST VH 4);Connector_JST:JST_VH_B4P-VH-B_1x04_P3.96mm_Vertical;;Ports 1 à 5
+U39;TPS259470ARPWR;robotmax:TI_RPW0010A_VQFN-10_2x2mm (à dessiner);;Ports 1 à 5
+C64;22nF;Capacitor_SMD:C_0402_1005Metric;;Ports 1 à 5
+R77;665;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+U40;LM74700QDBVRQ1;Package_TO_SOT_SMD:SOT-23-6;C2941042;Ports 1 à 5
+C65;100nF;Capacitor_SMD:C_0402_1005Metric;;Ports 1 à 5
+Q4;BSC026N04LS;Package_TO_SOT_SMD:TDSON-8-1;;Ports 1 à 5
+C66;10µF 25V;Capacitor_SMD:C_1206_3216Metric;;Ports 1 à 5
+U41;SP3485EN-L/TR;Package_SO:SOIC-8_3.9x4.9mm_P1.27mm;C8963;Ports 1 à 5
+C67;100nF;Capacitor_SMD:C_0402_1005Metric;;Ports 1 à 5
+R78;10k;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+R79;10k;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+R80;120;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+R81;680;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+R82;680;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+J12;Port 3 (JST VH 4);Connector_JST:JST_VH_B4P-VH-B_1x04_P3.96mm_Vertical;;Ports 1 à 5
+U42;TPS259470ARPWR;robotmax:TI_RPW0010A_VQFN-10_2x2mm (à dessiner);;Ports 1 à 5
+C68;22nF;Capacitor_SMD:C_0402_1005Metric;;Ports 1 à 5
+R83;665;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+U43;LM74700QDBVRQ1;Package_TO_SOT_SMD:SOT-23-6;C2941042;Ports 1 à 5
+C69;100nF;Capacitor_SMD:C_0402_1005Metric;;Ports 1 à 5
+Q5;BSC026N04LS;Package_TO_SOT_SMD:TDSON-8-1;;Ports 1 à 5
+C70;10µF 25V;Capacitor_SMD:C_1206_3216Metric;;Ports 1 à 5
+U44;SP3485EN-L/TR;Package_SO:SOIC-8_3.9x4.9mm_P1.27mm;C8963;Ports 1 à 5
+C71;100nF;Capacitor_SMD:C_0402_1005Metric;;Ports 1 à 5
+R84;10k;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+R85;10k;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+R86;120;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+R87;680;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+R88;680;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+J13;Port 4 (JST VH 4);Connector_JST:JST_VH_B4P-VH-B_1x04_P3.96mm_Vertical;;Ports 1 à 5
+U45;TPS259470ARPWR;robotmax:TI_RPW0010A_VQFN-10_2x2mm (à dessiner);;Ports 1 à 5
+C72;22nF;Capacitor_SMD:C_0402_1005Metric;;Ports 1 à 5
+R89;665;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+U46;LM74700QDBVRQ1;Package_TO_SOT_SMD:SOT-23-6;C2941042;Ports 1 à 5
+C73;100nF;Capacitor_SMD:C_0402_1005Metric;;Ports 1 à 5
+Q6;BSC026N04LS;Package_TO_SOT_SMD:TDSON-8-1;;Ports 1 à 5
+C74;10µF 25V;Capacitor_SMD:C_1206_3216Metric;;Ports 1 à 5
+U47;SP3485EN-L/TR;Package_SO:SOIC-8_3.9x4.9mm_P1.27mm;C8963;Ports 1 à 5
+C75;100nF;Capacitor_SMD:C_0402_1005Metric;;Ports 1 à 5
+R90;10k;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+R91;10k;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+R92;120;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+R93;680;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+R94;680;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+J14;Port 5 (JST VH 4);Connector_JST:JST_VH_B4P-VH-B_1x04_P3.96mm_Vertical;;Ports 1 à 5
+R95;124k;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+R96;10k;Resistor_SMD:R_0402_1005Metric;;Ports 1 à 5
+U48;TPS259470ARPWR;robotmax:TI_RPW0010A_VQFN-10_2x2mm (à dessiner);;Ports 6 à 10
+C76;22nF;Capacitor_SMD:C_0402_1005Metric;;Ports 6 à 10
+R97;665;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+U49;LM74700QDBVRQ1;Package_TO_SOT_SMD:SOT-23-6;C2941042;Ports 6 à 10
+C77;100nF;Capacitor_SMD:C_0402_1005Metric;;Ports 6 à 10
+Q7;BSC026N04LS;Package_TO_SOT_SMD:TDSON-8-1;;Ports 6 à 10
+C78;10µF 25V;Capacitor_SMD:C_1206_3216Metric;;Ports 6 à 10
+U50;SP3485EN-L/TR;Package_SO:SOIC-8_3.9x4.9mm_P1.27mm;C8963;Ports 6 à 10
+C79;100nF;Capacitor_SMD:C_0402_1005Metric;;Ports 6 à 10
+R98;10k;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+R99;10k;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+R100;120;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+R101;680;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+R102;680;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+J15;Port 6 (JST VH 4);Connector_JST:JST_VH_B4P-VH-B_1x04_P3.96mm_Vertical;;Ports 6 à 10
+U51;TPS259470ARPWR;robotmax:TI_RPW0010A_VQFN-10_2x2mm (à dessiner);;Ports 6 à 10
+C80;22nF;Capacitor_SMD:C_0402_1005Metric;;Ports 6 à 10
+R103;665;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+U52;LM74700QDBVRQ1;Package_TO_SOT_SMD:SOT-23-6;C2941042;Ports 6 à 10
+C81;100nF;Capacitor_SMD:C_0402_1005Metric;;Ports 6 à 10
+Q8;BSC026N04LS;Package_TO_SOT_SMD:TDSON-8-1;;Ports 6 à 10
+C82;10µF 25V;Capacitor_SMD:C_1206_3216Metric;;Ports 6 à 10
+U53;SP3485EN-L/TR;Package_SO:SOIC-8_3.9x4.9mm_P1.27mm;C8963;Ports 6 à 10
+C83;100nF;Capacitor_SMD:C_0402_1005Metric;;Ports 6 à 10
+R104;10k;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+R105;10k;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+R106;120;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+R107;680;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+R108;680;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+J16;Port 7 (JST VH 4);Connector_JST:JST_VH_B4P-VH-B_1x04_P3.96mm_Vertical;;Ports 6 à 10
+U54;TPS259470ARPWR;robotmax:TI_RPW0010A_VQFN-10_2x2mm (à dessiner);;Ports 6 à 10
+C84;22nF;Capacitor_SMD:C_0402_1005Metric;;Ports 6 à 10
+R109;665;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+U55;LM74700QDBVRQ1;Package_TO_SOT_SMD:SOT-23-6;C2941042;Ports 6 à 10
+C85;100nF;Capacitor_SMD:C_0402_1005Metric;;Ports 6 à 10
+Q9;BSC026N04LS;Package_TO_SOT_SMD:TDSON-8-1;;Ports 6 à 10
+C86;10µF 25V;Capacitor_SMD:C_1206_3216Metric;;Ports 6 à 10
+U56;SP3485EN-L/TR;Package_SO:SOIC-8_3.9x4.9mm_P1.27mm;C8963;Ports 6 à 10
+C87;100nF;Capacitor_SMD:C_0402_1005Metric;;Ports 6 à 10
+R110;10k;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+R111;10k;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+R112;120;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+R113;680;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+R114;680;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+J17;Port 8 (JST VH 4);Connector_JST:JST_VH_B4P-VH-B_1x04_P3.96mm_Vertical;;Ports 6 à 10
+U57;TPS259470ARPWR;robotmax:TI_RPW0010A_VQFN-10_2x2mm (à dessiner);;Ports 6 à 10
+C88;22nF;Capacitor_SMD:C_0402_1005Metric;;Ports 6 à 10
+R115;665;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+U58;LM74700QDBVRQ1;Package_TO_SOT_SMD:SOT-23-6;C2941042;Ports 6 à 10
+C89;100nF;Capacitor_SMD:C_0402_1005Metric;;Ports 6 à 10
+Q10;BSC026N04LS;Package_TO_SOT_SMD:TDSON-8-1;;Ports 6 à 10
+C90;10µF 25V;Capacitor_SMD:C_1206_3216Metric;;Ports 6 à 10
+U59;SP3485EN-L/TR;Package_SO:SOIC-8_3.9x4.9mm_P1.27mm;C8963;Ports 6 à 10
+C91;100nF;Capacitor_SMD:C_0402_1005Metric;;Ports 6 à 10
+R116;10k;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+R117;10k;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+R118;120;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+R119;680;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+R120;680;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+J18;Port 9 (JST VH 4);Connector_JST:JST_VH_B4P-VH-B_1x04_P3.96mm_Vertical;;Ports 6 à 10
+U60;TPS259470ARPWR;robotmax:TI_RPW0010A_VQFN-10_2x2mm (à dessiner);;Ports 6 à 10
+C92;22nF;Capacitor_SMD:C_0402_1005Metric;;Ports 6 à 10
+R121;665;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+U61;LM74700QDBVRQ1;Package_TO_SOT_SMD:SOT-23-6;C2941042;Ports 6 à 10
+C93;100nF;Capacitor_SMD:C_0402_1005Metric;;Ports 6 à 10
+Q11;BSC026N04LS;Package_TO_SOT_SMD:TDSON-8-1;;Ports 6 à 10
+C94;10µF 25V;Capacitor_SMD:C_1206_3216Metric;;Ports 6 à 10
+U62;SP3485EN-L/TR;Package_SO:SOIC-8_3.9x4.9mm_P1.27mm;C8963;Ports 6 à 10
+C95;100nF;Capacitor_SMD:C_0402_1005Metric;;Ports 6 à 10
+R122;10k;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+R123;10k;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+R124;120;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+R125;680;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+R126;680;Resistor_SMD:R_0402_1005Metric;;Ports 6 à 10
+J19;Port 10 (JST VH 4);Connector_JST:JST_VH_B4P-VH-B_1x04_P3.96mm_Vertical;;Ports 6 à 10

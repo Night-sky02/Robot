@@ -1,0 +1,9 @@
+{
+  "name": "rover",
+  "ports": {
+    "2": {"type": "wheel"},
+    "4": {"type": "wheel"},
+    "7": {"type": "wheel"},
+    "9": {"type": "wheel"}
+  }
+}

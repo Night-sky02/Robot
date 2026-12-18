@@ -26,6 +26,10 @@ Ce document décrit les circuits imprimés sur mesure du corps, à fabriquer et 
 
 ## Schéma bloc
 
+![Synoptique de la carte centrale et de la carte de port](img/schema-cartes.png)
+
+Image générée par `docs/img/gen_schema.py` (version vectorielle : `img/schema-cartes.svg`). Le détail en texte :
+
 ```mermaid
 flowchart LR
     BAT["Batterie 9-15 V<br/>XT60"] --> FUSE["Fusible lame 15 A"]

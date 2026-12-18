@@ -17,7 +17,7 @@ Ce document décrit les circuits imprimés sur mesure du corps, à fabriquer et 
 
 ## Mes choix, à valider
 
-- **C1 — 5 A par port, pas 10 A.** Le connecteur GX12 est donné pour 5 A ([Olimex](https://www.olimex.com/Products/Components/Connectors/CONNECTOR-GX12-4/)), et un fusible électronique de 10 A ou plus coûte environ 4 $ pièce ([TPS25982 chez LCSC](https://www.lcsc.com/product-detail/C2155772.html)), soit 40 $ pour 10 ports. Le [TPS25947](https://www.ti.com/product/TPS25947) (jusqu'à 6 A, environ 1,4 $) suffit pour 4 MG90S (1,9 A en pic) et pour un module à 4 MG996R en marche (2,2 A). Un hub qui porte plusieurs pattes en aval sera limité à 5 A en marche. Pour passer à 10 A plus tard : GX16 et TPS25982, même brochage logique.
+- **C1 — 5 A par port, pas 10 A (retenu le 18/12, SAMM nous a laissé trancher).** Le connecteur GX12 est donné pour 5 A ([Olimex](https://www.olimex.com/Products/Components/Connectors/CONNECTOR-GX12-4/)), et un fusible électronique de 10 A ou plus coûte environ 4 $ pièce ([TPS25982 chez LCSC](https://www.lcsc.com/product-detail/C2155772.html)), soit 40 $ pour 10 ports. Le [TPS25947](https://www.ti.com/product/TPS25947) (jusqu'à 6 A, environ 1,4 $) suffit pour 4 MG90S (1,9 A en pic) et pour un module à 4 MG996R en marche (2,2 A). Un hub qui porte plusieurs pattes en aval sera limité à 5 A en marche. Pour passer à 10 A plus tard : GX16 et TPS25982, même brochage logique.
 - **C2 — Les 10 ports sont réversibles (choix de SAMM, 18/12).** Le TPS25947 bloque le courant de retour : chaque port reçoit donc en plus une diode idéale (LM74700 + MOSFET N) qui laisse entrer le courant d'un module batterie d'appoint vers le rail. Une batterie d'appoint marche ainsi sur n'importe quel port, comme dans l'architecture. Elle alimente le rail même si le port est coupé côté sortie.
 - **C3 — Le connecteur 12 V du cerveau donne la tension brute de la batterie** (9 à 15 V selon la chimie), coupée et protégée, mais pas régulée. Une Jetson accepte cette plage ; une carte qui veut exactement 12 V aura son propre régulateur.
 - **C4 — L'USB-C ne transporte que les données.** Côté USB, le cerveau est l'hôte et fournit lui-même le 5 V de la prise : la carte centrale ne fait que le détecter. Le cerveau s'alimente par les broches 5 V ou 12 V du connecteur cerveau.
@@ -251,7 +251,6 @@ Une 2e commande à l'identique, une fois les frais fixes payés, revient à envi
 
 ## Questions ouvertes
 
-- [ ] 5 A par port vous convient-il pour la v1 (choix C1) ?
 - [ ] Taille et forme du châssis : elles fixent la taille de la carte centrale et la longueur des câbles.
 - [ ] Le fonctionnement « une broche de données par port » est à vérifier sur le prototype v0 avant de dessiner le schéma.
 - [ ] Prix exacts : à confirmer par un devis JLCPCB une fois les fichiers KiCad prêts.

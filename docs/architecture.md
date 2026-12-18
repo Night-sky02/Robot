@@ -4,6 +4,8 @@
 
 Dec 17, 2026 · @SAMM
 
+> Suite : les circuits imprimés du corps (carte centrale, cartes de port, cerveau interchangeable) sont décrits dans [pcb-corps.md](pcb-corps.md).
+
 ## Résumé et hypothèses
 
 Le corps et les modules sont reliés par des liaisons point à point : chaque port relie exactement deux cartes, et chaque carte passerelle relaie les messages vers ses propres ports, comme un hub USB. Le connecteur n’a que 4 broches (12 V, masse et une paire de données RS-485). La batterie est un module comme les autres, et le corps reconstruit l’arbre des modules branchés pour mettre à jour le jumeau numérique.

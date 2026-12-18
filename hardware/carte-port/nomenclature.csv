@@ -1,0 +1,5 @@
+Référence;Valeur;Empreinte;LCSC;Feuille
+J1;JST VH 4 (câble);Connector_JST:JST_VH_B4P-VH-B_1x04_P3.96mm_Vertical;;Carte de port
+J2;GX12 4 broches (fils);Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical;;Carte de port
+U1;SM712;Package_TO_SOT_SMD:SOT-23;;Carte de port
+D1;SMBJ15A;Diode_SMD:D_SMB;;Carte de port

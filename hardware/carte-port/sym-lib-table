@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "robotmax")(type "KiCad")(uri "${KIPRJMOD}/robotmax.kicad_sym")(options "")(descr ""))
+)

@@ -19,8 +19,8 @@ Ce document décrit les circuits imprimés sur mesure du corps, à fabriquer et 
 
 - **C1 — 5 A par port, pas 10 A (retenu le 18/12, SAMM nous a laissé trancher).** Le connecteur GX12 est donné pour 5 A ([Olimex](https://www.olimex.com/Products/Components/Connectors/CONNECTOR-GX12-4/)), et un fusible électronique de 10 A ou plus coûte environ 4 $ pièce ([TPS25982 chez LCSC](https://www.lcsc.com/product-detail/C2155772.html)), soit 40 $ pour 10 ports. Le [TPS25947](https://www.ti.com/product/TPS25947) (jusqu'à 6 A, environ 1,4 $) suffit pour 4 MG90S (1,9 A en pic) et pour un module à 4 MG996R en marche (2,2 A). Un hub qui porte plusieurs pattes en aval sera limité à 5 A en marche. Pour passer à 10 A plus tard : GX16 et TPS25982, même brochage logique.
 - **C2 — Les 10 ports sont réversibles (choix de SAMM, 18/12).** Le TPS25947 bloque le courant de retour : chaque port reçoit donc en plus une diode idéale (LM74700 + MOSFET N) qui laisse entrer le courant d'un module batterie d'appoint vers le rail. Une batterie d'appoint marche ainsi sur n'importe quel port, comme dans l'architecture. Elle alimente le rail même si le port est coupé côté sortie.
-- **C3 — Le connecteur 12 V du cerveau donne la tension brute de la batterie** (9 à 15 V selon la chimie), coupée et protégée, mais pas régulée. Une Jetson accepte cette plage ; une carte qui veut exactement 12 V aura son propre régulateur.
-- **C4 — L'USB-C ne transporte que les données.** Côté USB, le cerveau est l'hôte et fournit lui-même le 5 V de la prise : la carte centrale ne fait que le détecter. Le cerveau s'alimente par les broches 5 V ou 12 V du connecteur cerveau.
+- **C3 — Deux sorties d'alimentation pour le cerveau (demande de SAMM, 18/12).** Une sortie classique 5 V « type Pi » sur une prise USB-C dédiée, qui alimente un Pi avec un câble standard. Et une sortie réglable, dont on choisit la tension physiquement avec un cavalier : 5, 9, 12 ou 19 V, régulés par un convertisseur buck-boost, donc stables quelle que soit la charge de la batterie. Sans cavalier, elle sort 5 V, la tension la plus sûre.
+- **C4 — Deux prises USB-C bien distinctes.** « DONNÉES » : le cerveau est l'hôte et fournit lui-même le 5 V de la prise, la carte centrale ne fait que le détecter. « ALIM 5 V » : la carte fournit le 5 V, sans données. Les deux sont marquées en sérigraphie.
 - **C5 — Le cerveau ne peut plus redémarrer le RP2350 par une broche RUN** (niveau 2 du chien de garde), puisqu'il n'est plus forcément un Pi. Le watchdog matériel du RP2350 le remplace, et le cerveau peut demander un redémarrage par commande.
 - **C6 — Le capteur de distance n'est pas soudé sur la carte centrale** : il doit voir dehors alors que la carte est au fond du châssis. Il se branche sur le connecteur Qwiic par un petit câble, et se visse en façade.
 
@@ -38,9 +38,12 @@ flowchart LR
     VH -- câble --> PB["10 × carte de port<br/>GX12 + protection ESD"]
     VBAT --> BUCK5["Buck TPS56637<br/>5,1 V 6 A"]
     BUCK5 --> EFB5["TPS25947 cerveau 5 V"]
-    VBAT --> EFB12["TPS25947 cerveau VBAT"]
+    VBAT --> BB["Buck-boost TPS552882<br/>5 / 9 / 12 / 19 V par cavalier"]
+    BB --> EFB12["TPS25947 sortie réglable"]
     EFB5 --> BRC["Connecteur cerveau<br/>Micro-Fit 2×3"]
+    EFB5 --> USBP["USB-C ALIM 5 V<br/>(classique, type Pi)"]
     EFB12 --> BRC
+    EFB12 --> XT30["XT30<br/>sortie réglable"]
     BUCK5 --> BUCK3["Buck 3,3 V 2 A"]
     BUCK3 --> MCU["RP2350B<br/>+ flash 16 Mo"]
     MCU -- "UART 1 Mbit/s" --- BRC
@@ -65,7 +68,7 @@ flowchart LR
 | 12 V des ports | 10 × [TPS25947](https://www.ti.com/product/TPS25947) | Limite à 5 A, démarrage progressif (fini l'appel de courant au branchement), coupure en court-circuit et en surtension (OVLO réglé à 16 V par pont diviseur), sortie IMON proportionnelle au courant |
 | Retour batterie d'appoint (× 10) | LM74700 + MOSFET N, en parallèle de chaque eFuse, sens port vers VBAT | Laisse entrer le courant d'un module batterie d'appoint, sans chute de tension. Plusieurs batteries se partagent la charge : la plus chargée débite d'abord (choix C2) |
 | 5 V cerveau | Buck [TPS56637](https://www.lcsc.com/product-detail/C841386.html) 5,1 V 6 A (entrée 4,5 à 28 V) puis un TPS25947 limité à 5 A | Le RP2350 coupe et rallume le cerveau (chien de garde, batterie faible) |
-| VBAT cerveau | TPS25947 limité à 3 A | Pour un cerveau gourmand (choix C3) |
+| Sortie réglable du cerveau | Buck-boost [TPS552882](https://lcsc.com/product-detail/DC-DC-Converters_Texas-Instruments-TPS552882RPMR_C3188898.html) (entrée 2,7 à 36 V, sortie 0,8 à 22 V), puis un TPS25947 limité à 3 A (OVLO à 21 V) | Tension choisie par un cavalier sur la contre-réaction : une résistance de base donne 5 V, le cavalier en ajoute une en parallèle pour 9, 12 ou 19 V. Un cavalier oublié ou mal mis retombe donc à 5 V, jamais plus haut. Puissance : environ 36 W (3 A à 12 V, 1,9 A à 19 V). Changer le cavalier hors tension (choix C3) |
 | 3,3 V | Petit buck 2 A depuis le 5 V (TLV62569 ou équivalent en pièce « basique » JLCPCB) | RP2350, 10 SP3485, capteurs, Qwiic. Un régulateur linéaire chaufferait trop quand plusieurs ports émettent en même temps |
 
 Le RP2350, le 3,3 V et les capteurs restent allumés quand l'arrêt d'urgence est enfoncé : on garde les journaux et le cerveau voit ce qui s'est passé.
@@ -128,7 +131,7 @@ Le RP2350 a 3 blocs PIO de 4 machines. PIO0 voit GP0 à GP31 ; PIO1 et PIO2 sont
 | GP29 | Lecture de /OE : arrêt d'urgence enfoncé |
 | GP30 | Défaut d'un port (lignes FLT reliées), interruption |
 | GP31 | EN du TPS25947 cerveau 5 V |
-| GP32 | EN du TPS25947 cerveau VBAT |
+| GP32 | EN du TPS25947 de la sortie réglable du cerveau |
 | GP33 | /RESET du cerveau (2N7002, drain ouvert), pour un ESP32 par exemple |
 | GP34 | Interruption du gyroscope |
 | GP35 | Alerte de l'INA226 (seuil de tension matériel) |
@@ -137,7 +140,7 @@ Le RP2350 a 3 blocs PIO de 4 machines. PIO0 voit GP0 à GP31 ; PIO1 et PIO2 sont
 | GP40 (ADC0) | IMON des ports 1 à 8 (CD4051 n°1) |
 | GP41 (ADC1) | IMON des ports 9 et 10 (CD4051 n°2, 6 entrées libres) |
 | GP42 (ADC2) | IMON cerveau 5 V |
-| GP43 (ADC3) | IMON cerveau VBAT |
+| GP43 (ADC3) | IMON de la sortie réglable du cerveau |
 | GP44 (ADC4) | Tension du 5 V |
 | GP45 (ADC5) | Thermistance près des eFuse et du buck |
 | GP46, GP47 | Libres (buzzer, 2 ports de plus) |
@@ -151,13 +154,15 @@ Autour du RP2350B : flash QSPI 16 Mo (W25Q128), quartz 12 MHz, boutons RESET (RU
 | Broche | Signal | Remarque |
 | --- | --- | --- |
 | 1 | +5 V | 5 A max, coupé par le RP2350 |
-| 2 | VBAT | 9 à 15 V bruts, 3 A max (choix C3) |
+| 2 | VSEL | Sortie réglable (5, 9, 12 ou 19 V selon le cavalier), 3 A max (choix C3) |
 | 3 | GND | Retour commun |
 | 4 | TX | Du RP2350 vers le cerveau, 3,3 V |
 | 5 | RX | Du cerveau vers le RP2350, 3,3 V (série 1 kΩ, tolère un cerveau éteint) |
 | 6 | /RESET | Drain ouvert vers le cerveau, actif à 0 |
 
-**USB-C** : prise 16 broches, résistances de 5,1 kΩ sur CC (la carte est un périphérique), diode ESD sur D+/D-. Le 5 V de la prise sert seulement à détecter un cerveau USB. Si le cerveau parle sur l'USB, le RP2350 ignore les commandes de l'UART, mais continue d'y répondre « occupé ».
+**Sorties d'alimentation du cerveau** : prise USB-C « ALIM 5 V » (résistances Rp sur CC pour annoncer 3 A, pas de données), et XT30 « sortie réglable ». Le 5 V et la sortie réglable sont aussi sur le connecteur cerveau, pour un petit cerveau comme un ESP32 qui n'a besoin que d'un câble. Le cavalier de tension est à côté du XT30, avec les tensions sérigraphiées.
+
+**USB-C « DONNÉES »** : prise 16 broches, résistances de 5,1 kΩ sur CC (la carte est un périphérique), diode ESD sur D+/D-. Le 5 V de la prise sert seulement à détecter un cerveau USB. Si le cerveau parle sur l'USB, le RP2350 ignore les commandes de l'UART, mais continue d'y répondre « occupé ».
 
 **Câble vers une carte de port** : JST VH 4 broches au pas de 3,96 mm (détrompé, 7 à 10 A par broche selon le fil), câble 2 × 0,75 mm² pour l'alimentation et 2 × 0,25 mm² torsadés pour A et B, 50 cm au plus. Même brochage que le connecteur standard : 1 = +12 V, 2 = A, 3 = B, 4 = GND.
 
@@ -193,7 +198,7 @@ Ce fichier ne concerne **que les ports du corps**. Les ports d'un module d'exten
 
 | Niveau | Avant (Pi soudé) | Maintenant |
 | --- | --- | --- |
-| 1 — RP2350 surveille le cerveau | Reset par la broche RUN du Pi | STOP à 0,5 s sans battement, puis coupure et rallumage des sorties 5 V et VBAT du cerveau à 5 s, plus une impulsion sur /RESET. Après 3 échecs, ports coupés |
+| 1 — RP2350 surveille le cerveau | Reset par la broche RUN du Pi | STOP à 0,5 s sans battement, puis coupure et rallumage des deux sorties d'alimentation du cerveau à 5 s, plus une impulsion sur /RESET. Après 3 échecs, ports coupés |
 | 2 — Le hub se surveille | Watchdog matériel, plus le Pi sur le RUN du RP2350 | Watchdog matériel seul, plus une commande de redémarrage envoyée par le cerveau (choix C5) |
 | 3 — Modules | Sécurité après 100 ms sans interrogation | Inchangé |
 
@@ -222,24 +227,25 @@ Prix relevés le 18 décembre 2026 sur LCSC (fournisseur de JLCPCB) quand la pag
 | 1 | [LSM6DS3TR-C](https://www.lcsc.com/product-image/C967633.html) | 1,33 $ | 1,33 $ |
 | 2 + 2 | CD4051, 74HC595 | estimé | 0,60 $ |
 | 11 | LED SK6812-mini | estimé | 0,90 $ |
-| 1 | USB-C 16 broches, ESD, TVS d'entrée | estimé | 0,40 $ |
+| 2 | USB-C 16 broches (données + alim 5 V), ESD, TVS d'entrée | estimé | 0,70 $ |
+| 1 | [TPS552882](https://lcsc.com/product-detail/DC-DC-Converters_Texas-Instruments-TPS552882RPMR_C3188898.html) + inductance + résistances de réglage | 4,93 $ + 0,80 $ | 5,73 $ |
 | | Résistances, condensateurs, 2N7002 | estimé | 3,00 $ |
-| | **Par carte** | | **≈ 47,3 $** |
+| | **Par carte** | | **≈ 53,3 $** |
 
 **Coût de la première commande**
 
 | Poste | Estimation |
 | --- | --- |
 | Carte centrale : PCB 4 couches (5 ex.) | ≈ 10 $ |
-| Carte centrale : assemblage (mise en route 8,18 $, pochoir 1,53 $, ~9 pièces étendues × 3 $, soudures) | ≈ 39 $ |
-| Carte centrale : composants CMS pour 2 cartes (une de rechange, minimum JLCPCB) | ≈ 95 $ |
-| Connecteurs traversants (XT60, 10 VH, Micro-Fit, porte-fusible, 2 Qwiic) + arrêt d'urgence simple + interrupteur | ≈ 10 € |
+| Carte centrale : assemblage (mise en route 8,18 $, pochoir 1,53 $, ~10 pièces étendues × 3 $, soudures) | ≈ 42 $ |
+| Carte centrale : composants CMS pour 2 cartes (une de rechange, minimum JLCPCB) | ≈ 107 $ |
+| Connecteurs traversants (XT60, XT30, 10 VH, Micro-Fit, porte-fusible, 2 Qwiic, barrette du cavalier) + arrêt d'urgence simple + interrupteur | ≈ 11 € |
 | Cartes de port : PCB, 10 SM712 + 10 SMBJ15A, 10 paires GX12, 10 câbles VH | ≈ 21 € |
 | Capteur de distance VL53L1X sur petite carte | ≈ 5,50 € |
 | Port JLCPCB et TVA 20 % | ≈ 25 € |
-| **Total du corps, hors cerveau et caméra** | **≈ 190 €** |
+| **Total du corps, hors cerveau et caméra** | **≈ 205 €** |
 
-Le corps ne tient donc pas dans 100 € pour la première commande. Ce qui coûte : les frais d'assemblage fixes (environ 35 €, payés une seule fois quel que soit le nombre de cartes), la deuxième carte imposée, les 12 eFuse, les 11 diodes idéales (les ports réversibles ajoutent environ 24 € sur les 2 cartes) et la TVA. Pistes pour se rapprocher de 100 € :
+Le corps ne tient donc pas dans 100 € pour la première commande. Ce qui coûte : les frais d'assemblage fixes (environ 35 €, payés une seule fois quel que soit le nombre de cartes), la deuxième carte imposée, les 12 eFuse, les 11 diodes idéales (les ports réversibles ajoutent environ 24 € sur les 2 cartes), la sortie réglable du cerveau (environ 14 €) et la TVA. Pistes pour se rapprocher de 100 € :
 
 | Piste | Gain | Ce qu'on perd |
 | --- | --- | --- |
@@ -247,7 +253,7 @@ Le corps ne tient donc pas dans 100 € pour la première commande. Ce qui coût
 | Remplacer les pièces étendues par des pièces basiques quand il en existe | 3 € par pièce | Un peu de choix de composants |
 | Considérer la 2e carte comme celle d'un second robot | ≈ 30 € par robot | Rien, si un 2e robot est prévu |
 
-Une 2e commande à l'identique, une fois les frais fixes payés, revient à environ 85 € par corps.
+Une 2e commande à l'identique, une fois les frais fixes payés, revient à environ 95 € par corps.
 
 ## Questions ouvertes
 

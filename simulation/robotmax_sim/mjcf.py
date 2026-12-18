@@ -96,8 +96,8 @@ def build(topology: Topology, timestep: float = 0.002, camera: bool = True) -> M
     out.append('  <visual><global offwidth="640" offheight="480"/></visual>')
     out.append('  <asset>')
     out.append('    <texture name="grid" type="2d" builtin="checker" rgb1="0.82 0.84 0.86" rgb2="0.72 0.74 0.76" width="256" height="256"/>')
-    out.append('    <texture type="skybox" builtin="gradient" rgb1="0.6 0.75 0.9" rgb2="0.95 0.95 1" width="64" height="64"/>
-    <material name="grid" texture="grid" texrepeat="8 8" reflectance="0"/>')
+    out.append('    <texture type="skybox" builtin="gradient" rgb1="0.6 0.75 0.9" rgb2="0.95 0.95 1" width="64" height="64"/>')
+    out.append('    <material name="grid" texture="grid" texrepeat="8 8" reflectance="0"/>')
     out.append('  </asset>')
     out.append('  <worldbody>')
     out.append('    <light pos="0 0 3" dir="0 0 -1" directional="true"/>')
